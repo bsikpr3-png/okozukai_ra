@@ -41,7 +41,7 @@ h1{font-size:18px;font-weight:900;text-align:center}
 .halo{fill:var(--soft)}
 .env{position:relative;background:#fff;border-radius:30px;padding:26px 14px 16px;text-align:center}
 .paw{position:absolute;top:-13px;width:42px;height:30px;border-radius:21px 21px 18px 18px;background:var(--paw)}
-.paw{left:calc(68.5% + var(--p)*1% - 21px)}
+.paw{left:calc(68.5% + var(--p)*1% - 21px);transform:scale(var(--z,1))}
 .env .cap{font-size:16px;font-weight:700;color:var(--sub)}
 .big{font-weight:900;font-size:clamp(42px,14.5vw,60px);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .big small{font-size:.4em;margin-left:4px}
@@ -302,7 +302,7 @@ function render(){
   const gr=grown(kid);
   put($('pet'),G.SCENE(kid,gr,say?'joy':ready&&m.total>0));
   $('pet').setAttribute('aria-label',`${KN[kid]}の ${kid==='a'?'ひつじ':'ライオン'}と ${G.HOMES[gr.home.lv]}`);
-  $('pwL').style.setProperty('--p',-17*G.SIZE[gr.body.lv]);$('pwR').style.setProperty('--p',17*G.SIZE[gr.body.lv]);
+  const z=G.SIZE[gr.body.lv];for(const[i,d]of[['pwL',-1],['pwR',1]]){$(i).style.setProperty('--p',d*(2.5+13.5*z));$(i).style.setProperty('--z',Math.min(1,z+.08))}
   put($('grow'),!ready?'':[['いえ','もらうと','home'],['からだ','きろくすると','body'],['もちもの','つかうと','item']].map(([n,w,x])=>`<li><b>${n}</b><span>${w}</span><i style="--w:${gr[x].part*100}%"></i><em>${gr[x].left?`あと ${gr[x].left}${x==='home'?'にん':'かい'}`:'かんせい！'}</em></li>`).join(''));$('grow').hidden=tab!=='rec';
   const w=sayText(m);if($('say').textContent!==w)$('say').textContent=w;$('say').hidden=!w;
   for(const b of $('acts').children)b.disabled=!store||!ready;

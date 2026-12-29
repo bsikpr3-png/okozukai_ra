@@ -151,10 +151,16 @@ def close_signup():
         raise Stop("「メール / パスワード」のログインがまだ有効ではありません。Authentication で有効にしてください。")
     if c.get("client", {}).get("permissions", {}).get("disabledUserSignup"):
         return "済んでいます"
-    c = api("PATCH", url + "?updateMask=client.permissions.disabledUserSignup",
-            {"client": {"permissions": {"disabledUserSignup": True}}})
+    try:
+        c = api("PATCH", url + "?updateMask=client.permissions.disabledUserSignup",
+                {"client": {"permissions": {"disabledUserSignup": True}}})
+    except ApiError as e:
+        c, why = {}, e.message
+    else:
+        why = "反映されませんでした"
     if not c.get("client", {}).get("permissions", {}).get("disabledUserSignup"):
-        raise Stop("停止の設定が反映されませんでした。")
+        return ("まだ止まっていません（" + why + "）。\n   記録は次のルールで守られるので、先へ進みます。"
+                "あとで Authentication の「設定」→「ユーザー アクション」で「作成（登録）」を外してください。")
     return "止めました"
 
 

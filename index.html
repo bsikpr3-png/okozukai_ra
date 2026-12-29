@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>おとしだま</title>
-<meta name="claude:search" content="お年玉の管理アプリ。子どもふたりを切り替えて、もらった・つかった・ちょきんしたお金を記録し、いまある金額、年ごとの合計、くれた人へのお礼とお返しの済・未を見る。ひつじとライオンがポチ袋を持ち、残高が大きく出る、やさしい色のひらがな中心のページ。お年玉帳、おこづかい帳、子どもの貯金の記録。">
+<title>おこづかい帳</title>
+<meta name="claude:search" content="子どものおこづかい帳アプリ。子どもふたりを切り替えて、もらった・つかった・ちょきんしたお金を記録し、いまある金額、年ごとの合計、くれた人へのお礼とお返しの済・未を見る。ひつじとライオンがポチ袋を持ち、残高が大きく出る、やさしい色のひらがな中心のページ。お年玉の記録、おこづかい管理、子どもの貯金の記録。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffb7b8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -159,7 +159,7 @@ dialog h2{font-size:23px;font-weight:900;line-height:1.3}dialog .hint{padding:0}
 <main>
 <section class="field">
   <div class="in">
-    <h1 id="ttl">おとしだま</h1>
+    <h1 id="ttl">おこづかい帳</h1>
     <p id="ban" hidden></p>
     <div class="kids" id="kids" role="group" aria-label="だれの"></div>
     <p class="say" id="say" role="status" hidden></p>
@@ -289,7 +289,7 @@ function sayText(m){
   if(!ready)return'';if(say)return say;
   if(m.total<0||m.hand<0||m.bank<0)return'あれ？ おかねが たりないよ';
   const mine=E.filter(e=>e.kid===kid),n=mine.filter(e=>e.type==='got'&&yr(e)===nowY()).length;
-  return!mine.length?'おとしだま、まってるよ':m.total===0?'すやすや… また あつめようね':n>2?'いっぱい あつまったね！':'きょうは なにを する？';
+  return!mine.length?'おこづかい、まってるよ':m.total===0?'すやすや… また あつめようね':n>2?'いっぱい あつまったね！':'きょうは なにを する？';
 }
 function render(){
   document.body.dataset.kid=kid;
@@ -302,7 +302,7 @@ function render(){
   const w=sayText(m);if($('say').textContent!==w)$('say').textContent=w;$('say').hidden=!w;
   for(const b of $('acts').children)b.disabled=!store||!ready;
   $('stat').textContent=noteText();
-  $('ttl').textContent=named?KN.a+'と '+KN.b+'の おとしだま':'おとしだま';
+  const name=named?KN.a+'と'+KN.b+'のおこづかい帳':'おこづかい帳';$('ttl').textContent=name;if(!store?.banner)document.title=name;
 
   const ys=[nowY(),...(savedY?[savedY]:[]),...E.map(yr)],lo=Math.min(...ys),hi=Math.max(...ys);
   year=Math.min(hi,Math.max(lo,year));

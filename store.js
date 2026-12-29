@@ -1,5 +1,6 @@
 // 保存先：Firebase（Cloud Firestore ＋ Authentication）。画面は window.otoStore だけを使う。
 import { firebaseConfig } from "./config.js";
+import { mihon } from "./mihon.js";
 import { initializeApp } from "./lib/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "./lib/firebase-auth.js";
 import {
@@ -64,6 +65,6 @@ function firebaseStore(config) {
   };
 }
 
-window.otoStore = firebaseConfig.apiKey
+window.otoStore = location.search === "?mihon" ? mihon() : firebaseConfig.apiKey
   ? firebaseStore(firebaseConfig)
   : { error: "まだ じゅんびちゅうです。" };

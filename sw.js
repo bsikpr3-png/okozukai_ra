@@ -1,5 +1,5 @@
 // 電波がなくても画面を開けるように、画面の部品だけをためておく（記録は Firestore が別にためる）
-const BOX = "otoshidama-4";
+const BOX = "otoshidama-5";
 const PARTS = ["./", "index.html", "config.js", "store.js", "mihon.js", "lib/firebase-app.js", "lib/firebase-auth.js", "lib/firebase-firestore.js", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(BOX).then(c => c.addAll(PARTS.map(p => new Request(p, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("otoshidama-") && k !== BOX).map(k => caches.delete(k)))).then(() => self.clients.claim())));

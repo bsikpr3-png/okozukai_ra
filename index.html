@@ -35,13 +35,13 @@ h1{font-size:18px;font-weight:900;text-align:center}
 .kids button{min-height:50px;border:0;border-radius:99px;background:transparent;font-weight:900;font-size:20px}
 .kids button[aria-pressed=true]{background:#fff}
 .say{position:relative;width:fit-content;max-width:100%;margin:14px auto 0;padding:11px 22px;border-radius:26px;background:#fff;font-weight:900;font-size:19px;line-height:1.35;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
-.say::after{content:"";position:absolute;left:calc(50% + 10px);bottom:-11px;border:solid transparent;border-width:12px 10px 0 6px;border-top-color:#fff}
+.say::after{content:"";position:absolute;left:calc(50% + 40px);bottom:-11px;border:solid transparent;border-width:12px 10px 0 6px;border-top-color:#fff}
 .pochi{position:relative;margin-top:12px}
-.pochi>svg{display:block;width:230px;max-width:70%;margin:0 auto -31px}
+.pochi>svg{display:block;width:100%;margin:0 0 -10.2%;overflow:visible}
 .halo{fill:var(--soft)}
 .env{position:relative;background:#fff;border-radius:30px;padding:26px 14px 16px;text-align:center}
 .paw{position:absolute;top:-13px;width:42px;height:30px;border-radius:21px 21px 18px 18px;background:var(--paw)}
-.paw:first-child{left:calc(50% - 92px)}.paw:nth-child(2){right:calc(50% - 92px)}
+.paw{left:calc(68.5% + var(--p)*1% - 21px)}
 .env .cap{font-size:16px;font-weight:700;color:var(--sub)}
 .big{font-weight:900;font-size:clamp(42px,14.5vw,60px);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .big small{font-size:.4em;margin-left:4px}
@@ -58,8 +58,13 @@ h1{font-size:18px;font-weight:900;text-align:center}
 .acts svg{width:34px;height:34px;flex:none}.acts button:first-child svg{width:44px;height:44px}
 #stat{margin-top:12px;text-align:center;font-size:14px;font-weight:700}
 #stat:empty{display:none}
-.hop{animation:hop .5s ease-out}@keyframes hop{35%{transform:translateY(-16px)}65%{transform:none}82%{transform:translateY(-5px)}}
+.hop,.up .hs{animation:hop .5s ease-out}@keyframes hop{35%{transform:translateY(-16px)}65%{transform:none}82%{transform:translateY(-5px)}}
 
+/* そだち */
+.grow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px}
+.grow li{border-radius:22px;background:var(--well);padding:11px 6px 12px;text-align:center;line-height:1.35}
+.grow b{display:block;font-size:17px;font-weight:900}.grow span{display:block;font-size:14px;font-weight:700;color:var(--sub)}.grow em{font-style:normal;font-weight:900;font-size:15px}
+.grow i{display:block;height:10px;margin:7px 8px 6px;border-radius:5px;background:#fff;overflow:hidden}.grow i::before{content:"";display:block;height:100%;width:var(--w);border-radius:5px;background:var(--key);transition:width .5s}
 /* きろく */
 .book{padding:24px 20px 96px}.book>div{max-width:640px;margin:auto}
 .year{display:flex;align-items:center;justify-content:space-between}
@@ -164,8 +169,8 @@ dialog h2{font-size:23px;font-weight:900;line-height:1.3}dialog .hint{padding:0}
     <div class="kids" id="kids" role="group" aria-label="だれの"></div>
     <p class="say" id="say" role="status" hidden></p>
     <div class="pochi">
-      <svg id="pet" viewBox="0 0 250 170" aria-hidden="true"></svg>
-      <div class="env"><i class="paw"></i><i class="paw"></i>
+      <svg id="pet" viewBox="0 0 372 190" role="img"></svg>
+      <div class="env"><i class="paw" id="pwL"></i><i class="paw" id="pwR"></i>
         <p class="cap">いま ある おかね</p>
         <p class="big"><span id="total">…</span><small>えん</small></p>
       </div>
@@ -180,6 +185,7 @@ dialog h2{font-size:23px;font-weight:900;line-height:1.3}dialog .hint{padding:0}
   </div>
 </section>
 <section class="book"><div>
+  <ul class="grow" id="grow" aria-label="そだち"></ul>
   <div class="year"><button type="button" id="yP" aria-label="まえの とし">‹</button><h2 id="yL"></h2><button type="button" id="yN" aria-label="つぎの とし">›</button></div>
   <div class="bars" id="sum"></div>
   <div class="th" id="thT"><button type="button" id="tRec">‹ もどる</button><h3>お礼とお返し</h3></div>
@@ -222,6 +228,7 @@ dialog h2{font-size:23px;font-weight:900;line-height:1.3}dialog .hint{padding:0}
 </form></dialog>
 <div id="toast" role="status" hidden><span id="toT"></span><button type="button" id="toB"></button></div>
 
+<script src="grow.js"></script>
 <script type="module" src="store.js"></script>
 <script>
 {
@@ -235,14 +242,8 @@ const I={
  use:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.300 13H5.300zM8.500 11V6a3.500 3.500 0 0 1 7 0v5"/></svg>',
  in:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M9 15h6M12 1.500v6M9.500 5.500L12 8l2.500-2.500"/></svg>',
  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M9 15h6M12 8V2M9.500 4L12 1.500 14.500 4"/></svg>'};
-// ひつじと ライオン。おかねが 0 の ときは ねむっている
-const face=awake=>(awake==='joy'?'<path d="M95 101q8-11 16 0M139 101q8-11 16 0" fill="none" stroke="#3b2b2e" stroke-width="4" stroke-linecap="round"/>':awake?'<g fill="#3b2b2e"><circle cx="103" cy="98" r="5.500"/><circle cx="147" cy="98" r="5.500"/></g><g fill="#fff"><circle cx="105" cy="96" r="1.800"/><circle cx="149" cy="96" r="1.800"/></g>':'<path d="M96 98q7 6 14 0M140 98q7 6 14 0" fill="none" stroke="#3b2b2e" stroke-width="3.500" stroke-linecap="round"/>')
- +'<g fill="#ff9e9e"><ellipse cx="90" cy="111" rx="9" ry="6"/><ellipse cx="160" cy="111" rx="9" ry="6"/></g><path d="M116 112q4.500 6 9 0q4.500 6 9 0" fill="none" stroke="#3b2b2e" stroke-width="3" stroke-linecap="round"/>';
-const ring=(n,rx,ry,r,cy)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return`<circle cx="${(125+rx*Math.cos(a)).toFixed(1)}" cy="${(cy+ry*Math.sin(a)).toFixed(1)}" r="${r}"/>`}).join('');
-const halo='<circle class="halo" cx="125" cy="98" r="96"/>';
-const PET={
- a:a=>halo+`<g fill="#fffaf2">${ring(11,54,46,23,88)}<ellipse cx="125" cy="88" rx="54" ry="46"/></g><g fill="#eab89b"><ellipse cx="66" cy="96" rx="19" ry="10" transform="rotate(-18 66 96)"/><ellipse cx="184" cy="96" rx="19" ry="10" transform="rotate(18 184 96)"/></g><ellipse cx="125" cy="102" rx="50" ry="42" fill="#f8d3ba"/><g fill="#fffaf2"><circle cx="103" cy="64" r="17"/><circle cx="125" cy="58" r="19"/><circle cx="147" cy="64" r="17"/></g>`+face(a),
- b:a=>halo+`<g fill="#f2934a">${ring(12,56,50,20,94)}<ellipse cx="125" cy="94" rx="56" ry="50"/></g><g fill="#ffd98c"><circle cx="86" cy="62" r="15"/><circle cx="164" cy="62" r="15"/><ellipse cx="125" cy="100" rx="51" ry="44"/></g><g fill="#f2934a"><circle cx="86" cy="62" r="7"/><circle cx="164" cy="62" r="7"/></g>`+face(a)+'<path d="M119 104h12q1 0 0 1.500l-5 5q-1 1-2 0l-5-5q-1-1.500 0-1.500z" fill="#3b2b2e"/>'};
+// ひつじと ライオンと いえ の絵、育ちの 数え方は grow.js。おかねが 0 の ときは ねむっている
+const G=window.otoGrow,grown=(k,l=E)=>G.countOf(l.filter(e=>e.kid===k));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const yen=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('ja-JP');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -298,7 +299,11 @@ function render(){
   for(const k of['total','hand','bank']){
     $(k).textContent=ready?yen(m[k])+(k==='total'?'':'えん'):'…';$(k).classList.toggle('minus',ready&&m[k]<0);
   }
-  put($('pet'),PET[kid](say?'joy':ready&&m.total>0));
+  const gr=grown(kid);
+  put($('pet'),G.SCENE(kid,gr,say?'joy':ready&&m.total>0));
+  $('pet').setAttribute('aria-label',`${KN[kid]}の ${kid==='a'?'ひつじ':'ライオン'}と ${G.HOMES[gr.home.lv]}`);
+  $('pwL').style.setProperty('--p',-17*G.SIZE[gr.body.lv]);$('pwR').style.setProperty('--p',17*G.SIZE[gr.body.lv]);
+  put($('grow'),!ready?'':[['いえ','もらうと','home'],['からだ','きろくすると','body'],['もちもの','つかうと','item']].map(([n,w,x])=>`<li><b>${n}</b><span>${w}</span><i style="--w:${gr[x].part*100}%"></i><em>${gr[x].left?`あと ${gr[x].left}${x==='home'?'にん':'かい'}`:'かんせい！'}</em></li>`).join(''));$('grow').hidden=tab!=='rec';
   const w=sayText(m);if($('say').textContent!==w)$('say').textContent=w;$('say').hidden=!w;
   for(const b of $('acts').children)b.disabled=!store||!ready;
   $('stat').textContent=noteText();
@@ -383,7 +388,7 @@ function form(){
   $('dT').textContent=TITLE[F.type]+(ed?'を なおす':'');
   $('dB').style.visibility=ed?(s==='sum'?'hidden':''):s===flow()[0]?'hidden':'';
   put($('dots'),ed?'':flow().map(x=>`<i class="${x===s?'on':''}"></i>`).join(''));$('dots').hidden=ed;
-  put($('dP'),PET[k](s==='sav'?false:s==='sum'&&!ed?'joy':true));$('dP').setAttribute('viewBox',s==='sav'?'0 0 250 170':'25 10 200 158');
+  {const g=grown(k);put($('dP'),s==='sav'?G.SOLO(k,g,false):G.BUST(k,g,s==='sum'&&!ed?'joy':true))}$('dP').setAttribute('viewBox',s==='sav'?'0 0 250 170':'25 10 200 158');
   const q=s==='sav'?(m.bank>0?'すやすや… ためてるよ':'まだ からっぽだよ'):s==='sum'?(ed?'どこを なおす？':'これで いい？'):ASK[s][F.type]();
   if($('dQ').textContent!==q)$('dQ').textContent=q;$('dQ').hidden=!!$('msg').textContent;
   for(const x of['sav','who','amt','sum'])$('s-'+x).hidden=x!==s;
@@ -430,6 +435,10 @@ function submit(){
   if(F.step==='amt')return okAmt()&&next();
   if(F.step==='sum')save();
 }
+function news(k,b,a){ // まえ b と あと a を くらべて、育った ことを ことばに
+  const h=a.home.lv>b.home.lv,c=a.body.lv>b.body.lv,i=a.item.lv>b.item.lv;
+  return h&&c?'いえも からだも おおきく なったよ！':h?(b.home.lv?'いえが りっぱに なったよ！':'おうちが できたよ！'):i?G.ITEMS[a.item.lv-1]+'が ふえたよ！':c?'おおきく なったよ！':'';
+}
 function save(){
   const amount=num($('fAmt').value),sv=F.type==='in'||F.type==='out',name=sv?'':F.name.trim(),date=F.date||day(0),y=+date.slice(0,4);
   if(!sv&&!okName()||!okAmt())return;
@@ -447,10 +456,11 @@ function save(){
     }
   }
   if(F.kid!=='both')kid=F.kid;year=savedY=y;tab='rec';keep();
-  say=old?'なおしたよ！':{got:name+'から だね！ やったね！',use:'いい かいもの できた？',in:'ちゃんと しまっておくね',out:'はい、どうぞ！'}[F.type];buzz(30);
+  const was=grown(kid),ids=new Set(ops.map(o=>o[0].slice(8))),now=grown(kid,[...E.filter(e=>!ids.has(e.id)),...ops.filter(o=>o[1]?.type).map(o=>o[1])]),up=old?'':news(kid,was,now);
+  say=old?'なおしたよ！':{got:name+'から だね！ '+(up||'やったね！'),use:up||'いい かいもの できた？',in:'ちゃんと しまっておくね'+(up?'。'+up:''),out:'はい、どうぞ！'}[F.type];buzz(30);
   const who=F.kid==='both'?'ふたり':KN[F.kid];
   $('dlg').close();
-  if(!old){scrollTo({top:0,behavior:'smooth'});const p=$('pet');p.classList.remove('hop');void p.getBoundingClientRect();p.classList.add('hop')}
+  if(!old){scrollTo({top:0,behavior:'smooth'});const p=$('pet');p.classList.remove('hop','up');void p.getBoundingClientRect();p.classList.add(now.home.lv>was.home.lv?'up':'hop')}
   write(ops,old?'なおしたよ':`${who}に ${TITLE[ops[0][1].type]} ${yen(amount)}えん`,back);render();
 }
 
